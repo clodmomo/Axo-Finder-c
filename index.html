@@ -16,171 +16,87 @@
 
 <style>
 
-* {
+*{box-sizing:border-box}
 
-  box-sizing: border-box;
+body{
 
-  margin: 0;
+ margin:0;padding:25px 15px;min-height:100vh;
 
-  padding: 0;
+ background:#090711;color:white;
 
-}
+ font-family:Arial,sans-serif;
 
-body {
-
-  background: #090711;
-
-  color: white;
-
-  font-family: Arial, sans-serif;
-
-  min-height: 100vh;
-
-  display: flex;
-
-  justify-content: center;
-
-  align-items: center;
-
-  padding: 20px;
+ display:flex;justify-content:center;
 
 }
 
-.container {
+.container{width:100%;max-width:700px}
 
-  width: 100%;
+.logo{
 
-  max-width: 650px;
+ text-align:center;font-size:43px;font-weight:900;
 
-  text-align: center;
+ color:#a855f7;text-shadow:0 0 25px #9333ea;
 
-}
-
-.logo {
-
-  font-size: 45px;
-
-  font-weight: 900;
-
-  color: #a855f7;
-
-  text-shadow: 0 0 25px #9333ea;
-
-  margin-bottom: 12px;
+ margin-top:35px
 
 }
 
-.subtitle {
+.subtitle{text-align:center;color:#aaa;margin:10px 0 30px}
 
-  color: #aaa;
+.panel{
 
-  margin-bottom: 35px;
+ background:#151020;border:1px solid #7e22ce;
 
-}
+ border-radius:18px;padding:22px;margin-bottom:18px;
 
-.search-box {
-
-  background: #151020;
-
-  border: 1px solid #7e22ce;
-
-  border-radius: 18px;
-
-  padding: 25px;
-
-  box-shadow: 0 0 25px #581c8740;
+ box-shadow:0 0 20px #581c8730
 
 }
 
-label {
+label{display:block;color:#d8b4fe;margin:15px 0 8px}
 
-  display: block;
+input,select{
 
-  text-align: left;
+ width:100%;padding:15px;border-radius:10px;
 
-  margin: 15px 0 8px;
+ border:1px solid #5b21b6;background:#090711;
 
-  color: #d8b4fe;
-
-}
-
-input, select {
-
-  width: 100%;
-
-  padding: 15px;
-
-  border-radius: 10px;
-
-  border: 1px solid #5b21b6;
-
-  background: #090711;
-
-  color: white;
-
-  font-size: 16px;
-
-  outline: none;
+ color:white;font-size:16px
 
 }
 
-input:focus, select:focus {
+button{
 
-  border-color: #c084fc;
+ width:100%;padding:15px;margin-top:20px;
 
-  box-shadow: 0 0 10px #9333ea;
+ border:0;border-radius:10px;
 
-}
+ background:linear-gradient(90deg,#7e22ce,#a855f7);
 
-button {
-
-  width: 100%;
-
-  margin-top: 22px;
-
-  padding: 16px;
-
-  border: none;
-
-  border-radius: 10px;
-
-  background: linear-gradient(90deg, #7e22ce, #a855f7);
-
-  color: white;
-
-  font-size: 17px;
-
-  font-weight: bold;
-
-  cursor: pointer;
+ color:white;font-size:16px;font-weight:bold
 
 }
 
-button:hover {
+button:active{opacity:.8}
 
-  opacity: .85;
+.result{
 
-}
+ background:#20172e;border:1px solid #49305f;
 
-#message {
-
-  color: #c4b5fd;
-
-  margin-top: 20px;
-
-  line-height: 1.5;
+ border-radius:12px;padding:15px;margin-top:12px
 
 }
 
-.footer {
+.result a{color:#c084fc;font-weight:bold;text-decoration:none}
 
-  color: #777;
+.small{color:#aaa;font-size:13px;line-height:1.5}
 
-  font-size: 12px;
+#status{color:#d8b4fe;margin-top:15px}
 
-  margin-top: 35px;
+.footer{text-align:center;color:#777;font-size:12px;margin:30px}
 
-}
+.hidden{display:none}
 
 </style>
 
@@ -190,165 +106,263 @@ button:hover {
 
 <div class="container">
 
-  <div class="logo">AXO FINDER</div>
+<div class="logo">AXO FINDER</div>
 
-  <p class="subtitle">
+<p class="subtitle">PUBLIC SEARCH ENGINE • VERSION 2.0</p>
 
-    Public Profile Search Engine
+<div class="panel">
 
-  </p>
+<h2>🔎 Recherche globale</h2>
 
-  <div class="search-box">
+<label for="query">Pseudo ou identifiant</label>
 
-    <h2>🔎 Recherche publique</h2>
+<input id="query" maxlength="100"
 
-    <label for="type">Type de recherche</label>
+placeholder="Ex : MonPseudo123">
 
-    <select id="type">
+<label for="platform">Choisir une plateforme</label>
 
-      <option value="name">Prénom et nom</option>
+<select id="platform">
 
-      <option value="username">Pseudonyme</option>
+<option value="all">Toutes les plateformes</option>
 
-    </select>
+<option value="github">GitHub</option>
 
-    <label for="query">Nom ou pseudonyme</label>
+<option value="roblox">Roblox</option>
 
-    <input
+<option value="minecraft">Minecraft</option>
 
-      id="query"
+<option value="fortnite">Fortnite</option>
 
-      type="text"
+<option value="steam">Steam</option>
 
-      placeholder="Ex : Jean Dupont ou @pseudo"
+<option value="vrchat">VRChat</option>
 
-      maxlength="100"
+</select>
 
-    >
+<button onclick="search()">🔍 LANCER LA RECHERCHE</button>
 
-    <label for="platform">Plateforme</label>
+<p id="status" role="status"></p>
 
-    <select id="platform">
+</div>
 
-      <option value="all">Toutes les sources publiques</option>
+<div class="panel">
 
-      <option value="linkedin">LinkedIn</option>
+<h2>📋 Résultats</h2>
 
-      <option value="github">GitHub</option>
+<div id="results">
 
-      <option value="website">Sites professionnels</option>
+<p class="small">Tes résultats apparaîtront ici.</p>
 
-    </select>
+</div>
 
-    <button onclick="searchProfiles()">
+</div>
 
-      🔍 LANCER LA RECHERCHE
+<div class="panel">
 
-    </button>
+<h3>🛡️ Confidentialité</h3>
 
-    <p id="message"></p>
+<p class="small">
 
-  </div>
+AXO FINDER recherche des profils et informations
 
-  <div class="footer">
+publiquement accessibles. Il ne recherche pas les
 
-    AXO FINDER © 2026
+mots de passe, messages privés, adresses personnelles
 
-    <br>
+ou identités cachées.
 
-    Recherche de profils publics.
+</p>
 
-    Respect de la vie privée.
+</div>
 
-  </div>
+<div class="footer">
+
+AXO FINDER © 2026 • Public Search Engine
+
+</div>
 
 </div>
 
 <script>
 
-function searchProfiles() {
+const queryInput=document.getElementById("query");
 
-  const type = document.getElementById("type").value;
+const platformInput=document.getElementById("platform");
 
-  const query = document.getElementById("query").value.trim();
+const results=document.getElementById("results");
 
-  const platform = document.getElementById("platform").value;
+const status=document.getElementById("status");
 
-  const message = document.getElementById("message");
+function addResult(name,description,url){
 
-  if (!query) {
+ const card=document.createElement("div");
 
-    message.textContent = "⚠️ Entre un nom ou un pseudonyme.";
+ card.className="result";
 
-    return;
+ const title=document.createElement("h3");
 
-  }
+ title.textContent=name;
 
-  if (query.length < 2) {
+ const detail=document.createElement("p");
 
-    message.textContent = "Entre au moins 2 caractères.";
+ detail.className="small";
 
-    return;
+ detail.textContent=description;
 
-  }
+ const link=document.createElement("a");
 
-  const cleanQuery = query.replace(/^@/, "");
+ link.href=url;
 
-  let search = '"' + cleanQuery + '"';
+ link.target="_blank";
 
-  let finalQuery = "";
+ link.rel="noopener noreferrer";
 
-  const sites = {
+ link.textContent="Ouvrir la source ↗";
 
-    linkedin: "site:linkedin.com/in/",
+ card.append(title,detail,link);
 
-    github: "site:github.com/",
-
-    website: ""
-
-  };
-
-  if (platform === "all") {
-
-    finalQuery = search +
-
-      " (profil professionnel OR portfolio OR profil public)";
-
-  } else if (platform === "website") {
-
-    finalQuery = search +
-
-      " (portfolio OR site professionnel OR biographie)";
-
-  } else {
-
-    finalQuery = sites[platform] + " " + search;
-
-  }
-
-  const url =
-
-    "https://www.google.com/search?q=" +
-
-    encodeURIComponent(finalQuery);
-
-  message.textContent =
-
-    "Recherche lancée ! Consulte les résultats publics.";
-
-  window.open(url, "_blank", "noopener,noreferrer");
+ results.appendChild(card);
 
 }
 
-document.getElementById("query")
+async function search(){
 
-.addEventListener("keydown", function(event) {
+ const q=queryInput.value.trim();
 
-  if (event.key === "Enter") {
+ const platform=platformInput.value;
 
-    searchProfiles();
+ if(q.length<2){
 
-  }
+ status.textContent="Entre au moins 2 caractères.";
+
+ return;
+
+ }
+
+ results.innerHTML="";
+
+ status.textContent="Recherche en cours...";
+
+ if(platform==="all" || platform==="github"){
+
+ await githubSearch(q);
+
+ }
+
+ if(platform==="all" || platform==="roblox"){
+
+ addResult("Roblox","Recherche de profils publics Roblox.",
+
+ "https://www.roblox.com/search/users?keyword="+encodeURIComponent(q));
+
+ }
+
+ if(platform==="all" || platform==="minecraft"){
+
+ addResult("Minecraft","Recherche de profils et pseudos publics.",
+
+ "https://namemc.com/search?q="+encodeURIComponent(q));
+
+ }
+
+ if(platform==="all" || platform==="fortnite"){
+
+ addResult("Fortnite","Recherche de statistiques publiques.",
+
+ "https://fortnitetracker.com/search?type=player&name="+encodeURIComponent(q));
+
+ }
+
+ if(platform==="all" || platform==="steam"){
+
+ addResult("Steam","Recherche de profils Steam publics.",
+
+ "https://steamcommunity.com/search/users/#text="+encodeURIComponent(q));
+
+ }
+
+ if(platform==="all" || platform==="vrchat"){
+
+ const isId=/^usr_[a-f0-9-]{20,}$/i.test(q);
+
+ if(isId){
+
+ addResult("VRChat","Ouvrir le profil avec cet identifiant.",
+
+ "https://vrchat.com/home/user/"+encodeURIComponent(q));
+
+ }else{
+
+ addResult("VRChat","Recherche de profils VRChat.",
+
+ "https://vrchat.com/home/search/"+encodeURIComponent(q));
+
+ }
+
+ }
+
+ status.textContent="Recherche terminée. Les liens ouvrent les sources originales.";
+
+}
+
+async function githubSearch(q){
+
+ try{
+
+ const response=await fetch(
+
+ "https://api.github.com/search/users?q="+encodeURIComponent(q)+"&per_page=10"
+
+ );
+
+ if(!response.ok) throw new Error("API indisponible");
+
+ const data=await response.json();
+
+ if(data.items && data.items.length){
+
+ data.items.forEach(user=>{
+
+ addResult(
+
+ user.login,
+
+ "Profil public GitHub",
+
+ user.html_url
+
+ );
+
+ });
+
+ }else{
+
+ addResult("GitHub","Aucun profil trouvé.",
+
+ "https://github.com/search?q="+encodeURIComponent(q)+"&type=users");
+
+ }
+
+ }catch(error){
+
+ addResult(
+
+ "GitHub",
+
+ "Recherche directe sur GitHub (API momentanément indisponible).",
+
+ "https://github.com/search?q="+encodeURIComponent(q)+"&type=users"
+
+ );
+
+ }
+
+}
+
+queryInput.addEventListener("keydown",e=>{
+
+ if(e.key==="Enter") search();
 
 });
 
@@ -357,3 +371,4 @@ document.getElementById("query")
 </body>
 
 </html>
+
