@@ -362,7 +362,23 @@ async function githubSearch(q){
 
 queryInput.addEventListener("keydown",e=>{
 
- if(e.key==="Enter") search();
+ if(e.key==="Enter") search();<label for="searchType">Type de recherche</label>
+
+<select id="searchType">
+
+<option value="name">Prénom et nom</option>
+
+<option value="username">Pseudonyme</option>
+
+<option value="id">Identifiant VRChat</option>
+
+</select>
+
+<label for="query">Nom, prénom ou pseudonyme</label>
+
+<input id="query" maxlength="100"
+
+placeholder="Ex : Jean Dupont ou MonPseudo123">
 
 });
 
