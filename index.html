@@ -184,4 +184,90 @@ input.value='';
 
 </body>
 
-</html>
+</html><button id="voiceButton" onclick="startVoice()">
+
+🎤 Parler à AXON
+
+</button>
+
+<script>
+
+const voiceButton = document.getElementById("voiceButton");
+
+function speak(text) {
+
+  const speech = new SpeechSynthesisUtterance(text);
+
+  speech.lang = "fr-FR";
+
+  speech.rate = 0.95;
+
+  const voices = speechSynthesis.getVoices();
+
+  const female = voices.find(v =>
+
+    /female|femme|samantha|amelie|audrey/i.test(v.name)
+
+  );
+
+  if (female) speech.voice = female;
+
+  speechSynthesis.speak(speech);
+
+}
+
+function startVoice() {
+
+  const Recognition =
+
+    window.SpeechRecognition ||
+
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+
+    speak("La reconnaissance vocale n'est pas disponible sur ce navigateur.");
+
+    return;
+
+  }
+
+  const recognition = new Recognition();
+
+  recognition.lang = "fr-FR";
+
+  voiceButton.textContent = "🎙️ Je t'écoute...";
+
+  recognition.onresult = function(event) {
+
+    const message = event.results[0][0].transcript;
+
+    document.getElementById("messages").textContent =
+
+      "Toi : " + message +
+
+      "\n\nAXON : Commande reçue ! Mon intelligence artificielle sera connectée prochainement.";
+
+    speak("J'ai bien reçu ta commande. Comment puis-je t'aider ?");
+
+  };
+
+  recognition.onerror = function() {
+
+    speak("Je n'ai pas réussi à comprendre. Réessaie.");
+
+  };
+
+  recognition.onend = function() {
+
+    voiceButton.textContent = "🎤 Parler à AXON";
+
+  };
+
+  recognition.start();
+
+}
+
+speechSynthesis.onvoiceschanged = () => {};
+
+</script>
