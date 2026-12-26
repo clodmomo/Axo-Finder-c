@@ -1,7 +1,5 @@
 
 
-
-
 <!DOCTYPE html>
 
 <html lang="fr">
@@ -12,87 +10,47 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AXO FINDER</title>
+<meta name="theme-color" content="#090711">
+
+<title>AXON - Assistant intelligent</title>
 
 <style>
 
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 
-body{
+body{background:#090711;color:white;font-family:Arial,sans-serif;min-height:100vh}
 
- margin:0;background:#090711;color:white;
+header{padding:22px;text-align:center;border-bottom:1px solid #392052}
 
- font-family:Arial,sans-serif;
+.logo{font-size:42px;font-weight:900;color:#c084fc;text-shadow:0 0 25px #9333ea}
 
-}
+header p{color:#aaa;margin-top:7px}
 
-header{
+main{max-width:850px;margin:auto;padding:22px}
 
- padding:25px 15px;text-align:center;
+h2{color:#c084fc;margin:25px 0 15px}
 
- background:linear-gradient(120deg,#381080,#111020);
+.search{display:flex;gap:8px}
 
- border-bottom:1px solid #7144bb;
+input{min-width:0;flex:1;background:#171020;border:1px solid #7136a0;padding:15px;color:white;border-radius:12px}
 
-}
+button{background:#9333ea;color:white;border:0;padding:14px;border-radius:12px;font-weight:bold;cursor:pointer}
 
-header h1{margin:0;color:#c9a6ff;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 
-header p{color:#c9b9dc}
+.card{background:#151020;border:1px solid #392052;padding:20px;border-radius:15px;cursor:pointer}
 
-main{max-width:850px;margin:25px auto;padding:15px}
+.card strong{display:block;color:#c084fc;margin-bottom:8px;font-size:17px}
 
-.notice{
+.card p{color:#aaa;font-size:13px}
 
- background:#211a30;border:1px solid #62438a;
+.chat{background:#151020;border:1px solid #392052;padding:17px;border-radius:15px;min-height:110px;margin-bottom:12px}
 
- padding:12px;border-radius:10px;color:#d8c5f4;
+#messages{white-space:pre-wrap;color:#ddd;line-height:1.6}
 
- font-size:13px;line-height:1.5;
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
 
-}
-
-.card{
-
- background:#151120;border:1px solid #35264b;
-
- padding:18px;border-radius:14px;margin:18px 0;
-
-}
-
-h2{color:#c9a6ff;font-size:19px}
-
-input,select{
-
- width:100%;padding:13px;margin:7px 0;
-
- background:#090711;color:white;
-
- border:1px solid #594079;border-radius:8px;
-
- font-size:15px;
-
-}
-
-button{
-
- width:100%;padding:13px;margin-top:10px;
-
- background:#8144d8;color:white;
-
- border:0;border-radius:8px;
-
- font-size:16px;font-weight:bold;
-
-}
-
-button:active{background:#55259b}
-
-a{color:#c9a6ff}
-
-.result{padding:12px;background:#211a30;border-radius:8px;margin-top:10px}
-
-footer{text-align:center;color:#8c829c;padding:25px;font-size:12px}
+@media(max-width:400px){.grid{grid-template-columns:1fr}.logo{font-size:35px}}
 
 </style>
 
@@ -102,185 +60,125 @@ footer{text-align:center;color:#8c829c;padding:25px;font-size:12px}
 
 <header>
 
-<h1>🔎 AXO FINDER</h1>
+<div class="logo">AXON</div>
 
-<p>Plateforme de recherche d'informations publiques</p>
+<p>YOUR INTELLIGENCE ASSISTANT</p>
 
 </header>
 
 <main>
 
-<div class="notice">
+<h2>🔎 Recherche</h2>
 
-<b>MODE DÉMONSTRATION</b><br>
+<form class="search" id="searchForm">
 
-AXO FINDER n'est pas un outil officiel de police.
+<input id="searchInput" placeholder="Que veux-tu rechercher ?" required>
 
-Utilise uniquement des sources publiques et respecte la vie privée.
+<button type="submit">Chercher</button>
 
-Ne saisis aucune donnée confidentielle.
+</form>
 
-</div>
+<h2>🤖 Assistant AXON</h2>
 
-<section class="card">
+<div class="chat">
 
-<h2>🔍 Recherche publique</h2>
+<div id="messages">Bienvenue sur AXON ! 👋
 
-<input id="search" placeholder="Nom, pseudo ou organisation">
-
-<select id="platform">
-
-<option value="all">Toutes les sources</option>
-
-<option value="github">GitHub</option>
-
-<option value="roblox">Roblox</option>
-
-<option value="steam">Steam</option>
-
-<option value="vrchat">VRChat</option>
-
-</select>
-
-<button onclick="searchPublic()">Lancer la recherche</button>
-
-<div id="results"></div>
-
-</section>
-
-<section class="card">
-
-<h2>🚨 Analyse d'une arnaque</h2>
-
-<input id="url" placeholder="Adresse d'un site public (https://...)">
-
-<button onclick="checkSite()">Examiner le domaine</button>
-
-<div id="siteResult"></div>
-
-</section>
-
-<section class="card">
-
-<h2>🆘 Personnes disparues</h2>
-
-<p>Consulte les alertes et organismes officiels.</p>
-
-<div class="result">
-
-<a href="https://www.canadasmissing.ca/" target="_blank">Canada's Missing</a>
+Je suis prêt à t'aider.</div>
 
 </div>
 
-<div class="result">
+<form class="search" id="chatForm">
 
-<a href="https://www.rcmp-grc.gc.ca/" target="_blank">Gendarmerie royale du Canada</a>
+<input id="chatInput" placeholder="Écris ton message..." required>
 
-</div>
+<button type="submit">Envoyer</button>
 
-</section>
+</form>
 
-<section class="card">
+<h2>⚡ Mes outils</h2>
 
-<h2>📚 Sources et documentation</h2>
+<div class="grid">
 
-<p>Consulte les sources officielles avant de tirer une conclusion.</p>
+<div class="card" onclick="searchTool('Investigation')">
 
-<div class="result">
-
-<a href="https://www.cyber.gc.ca/" target="_blank">Centre canadien pour la cybersécurité</a>
+<strong>🕵️ Investigation</strong><p>Organiser des informations publiques.</p>
 
 </div>
 
-<div class="result">
+<div class="card" onclick="searchTool('Internet')">
 
-<a href="https://www.canada.ca/" target="_blank">Gouvernement du Canada</a>
+<strong>🌐 Internet</strong><p>Rechercher sur le Web.</p>
 
 </div>
 
-</section>
+<div class="card" onclick="searchTool('Finance')">
+
+<strong>💳 Finance</strong><p>Préparer et suivre tes opérations.</p>
+
+</div>
+
+<div class="card" onclick="searchTool('Documents')">
+
+<strong>📁 Documents</strong><p>Organiser tes dossiers.</p>
+
+</div>
+
+<div class="card" onclick="searchTool('Jeux vidéo')">
+
+<strong>🎮 Jeux vidéo</strong><p>Explorer les informations publiques.</p>
+
+</div>
+
+<div class="card" onclick="searchTool('Paramètres')">
+
+<strong>⚙️ Paramètres</strong><p>Configurer AXON.</p>
+
+</div>
+
+</div>
 
 </main>
 
-<footer>AXO FINDER 3.0 • Démonstration • Informations publiques uniquement</footer>
+<footer>AXON © 2026 — Assistant intelligent</footer>
 
 <script>
 
-function searchPublic(){
+function searchTool(name){
 
- const term=document.getElementById("search").value.trim();
+document.getElementById('messages').textContent=
 
- const platform=document.getElementById("platform").value;
-
- const results=document.getElementById("results");
-
- if(!term){
-
- results.innerHTML="<p>Entre un nom ou un pseudo.</p>";
-
- return;
-
- }
-
- const q=encodeURIComponent(term);
-
- let links=[];
-
- if(platform==="all" || platform==="github")
-
- links.push(["GitHub","https://github.com/search?q="+q+"&type=users"]);
-
- if(platform==="all" || platform==="roblox")
-
- links.push(["Roblox","https://www.roblox.com/search/users?keyword="+q]);
-
- if(platform==="all" || platform==="steam")
-
- links.push(["Steam","https://steamcommunity.com/search/users/#text="+q]);
-
- if(platform==="all" || platform==="vrchat")
-
- links.push(["VRChat","https://vrchat.com/home/search/"+q]);
-
- results.innerHTML="<h3>Sources de recherche</h3>"+
-
- links.map(item=>'<div class="result"><a target="_blank" rel="noopener" href="'+item[1]+'">Rechercher sur '+item[0]+' ↗</a></div>').join("");
+name+" : module sélectionné. Connexion à ajouter dans une prochaine version.";
 
 }
 
-function checkSite(){
+document.getElementById('searchForm').addEventListener('submit',function(e){
 
- const value=document.getElementById("url").value.trim();
+e.preventDefault();
 
- const output=document.getElementById("siteResult");
+const q=document.getElementById('searchInput').value.trim();
 
- try{
+if(q) window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
 
- const url=new URL(value);
+});
 
- if(url.protocol!=="https:" && url.protocol!=="http:")
+document.getElementById('chatForm').addEventListener('submit',function(e){
 
- throw new Error();
+e.preventDefault();
 
- output.innerHTML="<div class='result'>Domaine : <b>"+
+const input=document.getElementById('chatInput');
 
- url.hostname+"</b><br><br>"+
+const msg=input.value.trim();
 
- "Cette vérification ne confirme pas si le site est fiable. "+
+if(!msg)return;
 
- "Consulte les outils officiels avant toute conclusion.<br><br>"+
+document.getElementById('messages').textContent=
 
- "<a target='_blank' rel='noopener' href='https://transparencyreport.google.com/safe-browsing/search?url="+
+"Toi : "+msg+"\n\nAXON : Mon cerveau IA sera connecté dans une prochaine version. Pour le moment, je peux ouvrir une recherche Internet.";
 
- encodeURIComponent(url.href)+"'>Vérifier avec Google Safe Browsing ↗</a></div>";
+input.value='';
 
- }catch(e){
-
- output.innerHTML="<p>Entre une adresse web valide.</p>";
-
- }
-
-}
+});
 
 </script>
 
